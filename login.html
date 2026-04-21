@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillsHub &mdash; Sign In / Create Account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#080d1a; --ink1:#0d1426; --ink2:#111c33; --card:#0f1a30; --card-h:#142038;
+  --am:#f59e0b; --am-l:#fbbf24; --am-d:#d97706;
+  --am-bg:rgba(245,158,11,.09); --am-glow:rgba(245,158,11,.28);
+  --bd:rgba(255,255,255,.07); --bd-a:rgba(245,158,11,.2);
+  --txt:#dde4f0; --txt2:#7a8ba8; --txt3:rgba(221,228,240,.42);
+  --inp:rgba(255,255,255,.04);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Bricolage Grotesque',sans-serif;min-height:100vh;background:var(--ink);color:var(--txt);display:flex;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-thumb{background:rgba(245,158,11,.2);border-radius:2px;}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.4;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* LEFT PANEL */
+.lp{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:52px 6%;background:var(--ink1);position:relative;overflow:hidden;min-height:100vh;}
+.lp::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 15% 10%,rgba(245,158,11,.12),transparent 55%),
+             radial-gradient(ellipse 50% 50% at 85% 85%,rgba(14,165,233,.08),transparent 55%);pointer-events:none;}
+.lp::after{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;z-index:0;}
+.lp-content{position:relative;z-index:2;max-width:460px;}
+.back-btn{display:inline-flex;align-items:center;gap:8px;color:var(--txt3);font-size:.83rem;font-weight:500;margin-bottom:52px;transition:color .2s;cursor:pointer;}
+.back-btn:hover{color:var(--am-l);}
+.back-btn svg{transition:transform .2s;} .back-btn:hover svg{transform:translateX(-3px);}
+.lp-logo{font-family:'DM Serif Display',serif;font-size:1.5rem;color:#fff;letter-spacing:-.02em;display:block;margin-bottom:8px;}
+.lp-logo b{color:var(--am);}
+.lp-h{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(2rem,3.2vw,2.9rem);color:#fff;line-height:1.06;letter-spacing:-.02em;margin:32px 0 16px;}
+.lp-h em{color:var(--am);font-style:italic;}
+.lp-sub{color:var(--txt3);font-size:.95rem;line-height:1.75;margin-bottom:44px;max-width:340px;}
+.features{display:flex;flex-direction:column;gap:18px;}
+.feat{display:flex;align-items:flex-start;gap:14px;}
+.feat-ic{width:40px;height:40px;border-radius:11px;flex-shrink:0;background:var(--am-bg);border:1px solid var(--bd-a);display:flex;align-items:center;justify-content:center;font-size:.95rem;}
+.feat-txt{font-size:.87rem;color:var(--txt3);line-height:1.58;}
+.feat-txt strong{color:var(--txt);display:block;font-weight:600;font-size:.9rem;margin-bottom:2px;}
+.lp-bottom{position:relative;z-index:2;margin-top:48px;}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,.07);border:1px solid var(--bd-a);padding:6px 12px;border-radius:20px;font-size:.74rem;color:var(--txt2);font-weight:500;}
+
+/* RIGHT PANEL */
+.rp{width:490px;flex-shrink:0;background:var(--card);border-left:1px solid var(--bd);display:flex;align-items:flex-start;justify-content:center;padding:52px 40px;overflow-y:auto;min-height:100vh;}
+.fc{width:100%;max-width:390px;}
+
+/* TABS */
+.tabs{display:flex;gap:3px;background:rgba(255,255,255,.04);padding:4px;border-radius:14px;margin-bottom:30px;border:1px solid var(--bd);}
+.tab{flex:1;padding:10px;border:none;border-radius:10px;background:transparent;color:var(--txt3);cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;font-size:.87rem;font-weight:500;transition:all .22s;}
+.tab.active{background:var(--card-h);color:var(--txt);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.4);}
+.form-title{font-family:'DM Serif Display',serif;font-size:1.65rem;color:#fff;margin-bottom:4px;letter-spacing:-.02em;}
+.form-sub{font-size:.84rem;color:var(--txt2);margin-bottom:26px;}
+.panel{display:none;} .panel.active{display:block;animation:fadeSlide .22s ease;}
+
+/* FORM ELEMENTS */
+.fg{margin-bottom:14px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fg label{display:block;font-size:.71rem;font-weight:700;color:var(--txt2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px;}
+.fg input,.fg select{width:100%;padding:12px 15px;background:var(--inp);border:1px solid var(--bd);border-radius:11px;color:var(--txt);font-family:'Bricolage Grotesque',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s,background .2s;}
+.fg input::placeholder{color:rgba(221,228,240,.18);}
+.fg input:focus,.fg select:focus{border-color:var(--am);background:rgba(245,158,11,.04);}
+.fg select option{background:#0f1a30;}
+.iw{position:relative;} .iw input{padding-left:40px;}
+.ii{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:.88rem;pointer-events:none;}
+
+/* ROLE */
+.role-lbl{display:block;font-size:.71rem;font-weight:700;color:var(--txt2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:9px;}
+.role-row{display:flex;gap:10px;margin-bottom:18px;}
+.role-btn{flex:1;padding:13px 10px;border:1.5px solid var(--bd);border-radius:13px;background:var(--inp);color:var(--txt3);cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;font-size:.85rem;font-weight:500;transition:all .22s;text-align:center;}
+.role-btn .re{display:block;font-size:1.4rem;margin-bottom:5px;}
+.role-btn.active{border-color:var(--am-l);background:var(--am-bg);color:var(--am-l);font-weight:700;}
+.rfields{display:none;} .rfields.active{display:block;animation:fadeSlide .22s ease;}
+
+/* FILE UPLOAD */
+.fup{display:flex;align-items:center;gap:10px;background:var(--inp);border:1.5px dashed rgba(245,158,11,.18);border-radius:11px;padding:12px 15px;cursor:pointer;color:var(--txt2);font-size:.85rem;margin-bottom:14px;transition:all .2s;}
+.fup:hover{border-color:var(--am);color:var(--txt3);}
+.fup input{display:none;}
+
+/* SECTION DIV */
+.sdiv{font-size:.71rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt2);margin:18px 0 12px;display:flex;align-items:center;gap:9px;}
+.sdiv::before{content:'';width:14px;height:2px;background:var(--bd-a);border-radius:2px;}
+
+/* STRENGTH */
+.sb{height:3px;background:rgba(255,255,255,.06);border-radius:3px;margin-top:6px;overflow:hidden;}
+.sf{height:100%;width:0%;transition:width .3s,background .3s;border-radius:3px;}
+.sl{font-size:.71rem;color:var(--txt2);margin-top:3px;display:block;}
+
+/* BUTTON */
+.btn-main{width:100%;padding:14px;background:var(--am);color:var(--ink);border:none;border-radius:30px;cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.97rem;transition:all .25s;box-shadow:0 0 28px var(--am-glow);margin-top:6px;letter-spacing:.02em;}
+.btn-main:hover{background:var(--am-l);transform:translateY(-2px);box-shadow:0 6px 24px var(--am-glow);}
+.btn-main:disabled{opacity:.5;transform:none;cursor:not-allowed;}
+.form-footer{text-align:center;margin-top:18px;font-size:.83rem;color:var(--txt2);}
+.form-footer a{color:var(--am-l);font-weight:700;}
+.forgot{display:block;text-align:right;font-size:.78rem;color:var(--txt2);margin-top:-5px;margin-bottom:18px;transition:color .2s;}
+.forgot:hover{color:var(--am-l);}
+
+/* ALERT */
+.alert{padding:11px 15px;border-radius:10px;font-size:.85rem;margin-bottom:14px;display:none;font-weight:600;}
+.alert.err{background:rgba(248,113,113,.09);border:1px solid rgba(248,113,113,.22);color:#f87171;}
+.alert.ok{background:var(--am-bg);border:1px solid var(--bd-a);color:var(--am-l);}
+
+/* RESPONSIVE */
+@media(max-width:960px){.lp{display:none;}.rp{width:100%;border:none;padding:44px 24px;align-items:center;}}
+@media(max-width:480px){.row2{grid-template-columns:1fr;}.rp{padding:32px 16px;}}
+</style>
+</head>
+<body>
+
+<div class="lp">
+  <div class="lp-content">
+    <a href="index.html" class="back-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Back to Home
+    </a>
+    <a href="index.html" class="lp-logo">Skills<b>Hub</b></a>
+    <h1 class="lp-h">Your Local<br><em>Skills Network</em></h1>
+    <p class="lp-sub">Join thousands of clients and skilled professionals already growing with SkillsHub in Nagpur.</p>
+    <div class="features">
+      <div class="feat"><div class="feat-ic">&#9889;</div><div class="feat-txt"><strong>Book in Seconds</strong>Electricians, plumbers, photographers &amp; more &mdash; available now.</div></div>
+      <div class="feat"><div class="feat-ic">&#128737;&#65039;</div><div class="feat-txt"><strong>Verified Professionals</strong>Every pro is background-checked and community-rated.</div></div>
+      <div class="feat"><div class="feat-ic">&#128176;</div><div class="feat-txt"><strong>Earn More Locally</strong>Showcase your skills and get booked by nearby clients.</div></div>
+      <div class="feat"><div class="feat-ic">&#128205;</div><div class="feat-txt"><strong>Hyperlocal Focus</strong>Built for Nagpur &mdash; serving your neighbourhood.</div></div>
+    </div>
+  </div>
+  <div class="lp-bottom">
+    <div class="badge-row">
+      <div class="badge">&#11088; 4.9 / 5 rating</div>
+      <div class="badge">&#10003; 15,000+ clients</div>
+      <div class="badge">&#127470;&#127475; Nagpur-first</div>
+    </div>
+  </div>
+</div>
+
+<div class="rp">
+  <div class="fc">
+    <div class="tabs">
+      <button class="tab active" onclick="swTab('login')">Sign In</button>
+      <button class="tab" onclick="swTab('signup')">Create Account</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="panel active" id="loginPanel">
+      <h2 class="form-title">Welcome back</h2>
+      <p class="form-sub">Sign in to your SkillsHub account</p>
+      <div class="alert" id="loginAlert"></div>
+      <form onsubmit="doLogin(event)">
+        <div class="fg"><label>Email Address</label><div class="iw"><span class="ii">&#9993;&#65039;</span><input type="email" name="email" placeholder="you@example.com" required autocomplete="email"></div></div>
+        <div class="fg"><label>Password</label><div class="iw"><span class="ii">&#128274;</span><input type="password" name="password" placeholder="Your password" required></div></div>
+        <a href="#" class="forgot" onclick="swTab('forgot');return false;">Forgot password?</a>
+        <button type="submit" class="btn-main">Sign In &rarr;</button>
+      </form>
+      <div class="form-footer">No account? <a href="#" onclick="swTab('signup');return false;">Sign up free</a></div>
+    </div>
+
+    <!-- SIGNUP -->
+    <div class="panel" id="signupPanel">
+      <h2 class="form-title">Create account</h2>
+      <p class="form-sub">Join SkillsHub &mdash; it's completely free</p>
+      <div class="alert" id="signupAlert"></div>
+      <form onsubmit="doSignup(event)" id="signupForm">
+        <input type="hidden" name="role" id="roleInput" value="client">
+        <span class="role-lbl">I am a &hellip;</span>
+        <div class="role-row">
+          <button type="button" class="role-btn active" id="roleClient" onclick="pickRole('client')"><span class="re">&#128100;</span>Client</button>
+          <button type="button" class="role-btn" id="roleEmployee" onclick="pickRole('employee')"><span class="re">&#128295;</span>Professional</button>
+        </div>
+        <!-- CLIENT -->
+        <div class="rfields active" id="clientFields">
+          <label class="fup"><span>&#128247;</span><span id="cPhotoLbl">Upload profile photo (optional)</span><input type="file" name="c_image" accept="image/*" onchange="setFileLbl(this,'cPhotoLbl')"></label>
+          <div class="sdiv">Personal Info</div>
+          <div class="row2"><div class="fg"><label>First Name</label><input type="text" name="c_fname" placeholder="Riya" required></div><div class="fg"><label>Last Name</label><input type="text" name="c_lname" placeholder="Sharma"></div></div>
+          <div class="fg"><label>Email Address</label><div class="iw"><span class="ii">&#9993;&#65039;</span><input type="email" name="c_email" placeholder="riya@example.com" required autocomplete="email"></div></div>
+          <div class="fg">
+            <label>Password</label>
+            <div class="iw"><span class="ii">&#128274;</span><input type="password" name="c_password" placeholder="Min. 8 characters" required oninput="chkStr(this,'sf1','sl1')"></div>
+            <div class="sb"><div class="sf" id="sf1"></div></div><span class="sl" id="sl1"></span>
+          </div>
+          <div class="row2"><div class="fg"><label>Gender</label><select name="c_gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div><div class="fg"><label>Mobile</label><input type="tel" name="c_mobile" placeholder="+91 98765&hellip;"></div></div>
+          <div class="fg"><label>City / Address</label><input type="text" name="c_address" placeholder="Nagpur, Maharashtra"></div>
+        </div>
+        <!-- PROFESSIONAL -->
+        <div class="rfields" id="employeeFields">
+          <label class="fup"><span>&#128247;</span><span id="ePhotoLbl">Upload profile photo (optional)</span><input type="file" name="u_image" accept="image/*" onchange="setFileLbl(this,'ePhotoLbl')"></label>
+          <div class="sdiv">Personal Info</div>
+          <div class="row2"><div class="fg"><label>First Name</label><input type="text" name="u_fname" placeholder="Arjun"></div><div class="fg"><label>Last Name</label><input type="text" name="u_lname" placeholder="Patil"></div></div>
+          <div class="fg"><label>Email Address</label><div class="iw"><span class="ii">&#9993;&#65039;</span><input type="email" name="u_email" placeholder="arjun@example.com" autocomplete="email"></div></div>
+          <div class="fg">
+            <label>Password</label>
+            <div class="iw"><span class="ii">&#128274;</span><input type="password" name="u_password" placeholder="Min. 8 characters" oninput="chkStr(this,'sf2','sl2')"></div>
+            <div class="sb"><div class="sf" id="sf2"></div></div><span class="sl" id="sl2"></span>
+          </div>
+          <div class="row2"><div class="fg"><label>Gender</label><select name="u_gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div><div class="fg"><label>Age</label><input type="number" name="u_age" placeholder="25" min="18" max="70"></div></div>
+          <div class="sdiv">Professional Info</div>
+          <div class="row2"><div class="fg"><label>Mobile</label><input type="tel" name="u_mobile" placeholder="+91 98765&hellip;"></div><div class="fg"><label>Designation</label><input type="text" name="u_designation" placeholder="e.g. Electrician"></div></div>
+          <div class="row2"><div class="fg"><label>Experience</label><input type="text" name="u_experience" placeholder="e.g. 3 years"></div><div class="fg"><label>Skills</label><input type="text" name="u_skills" placeholder="Wiring, Repairs&hellip;"></div></div>
+          <div class="fg"><label>City / Address</label><input type="text" name="u_address" placeholder="Nagpur, Maharashtra"></div>
+        </div>
+        <button type="submit" class="btn-main">Create Account &rarr;</button>
+      </form>
+      <div class="form-footer">Already have an account? <a href="#" onclick="swTab('login');return false;">Sign in</a></div>
+    </div>
+
+    <!-- FORGOT -->
+    <div class="panel" id="forgotPanel">
+      <h2 class="form-title">Reset password</h2>
+      <p class="form-sub">Enter your email and we&rsquo;ll send a reset link.</p>
+      <div class="alert" id="forgotAlert"></div>
+      <form onsubmit="doForgot(event)">
+        <div class="fg"><label>Email Address</label><div class="iw"><span class="ii">&#9993;&#65039;</span><input type="email" name="email" placeholder="you@example.com" required></div></div>
+        <button type="submit" class="btn-main">Send Reset Link &rarr;</button>
+      </form>
+      <div class="form-footer"><a href="#" onclick="swTab('login');return false;">&larr; Back to Login</a></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+try{if(localStorage.getItem('skillshub_user'))window.location.href='index.html';}catch(e){}
+function swTab(t){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  const map={login:[0,'loginPanel'],signup:[1,'signupPanel'],forgot:[-1,'forgotPanel']};
+  const[ti,pid]=map[t];if(ti>=0)document.querySelectorAll('.tab')[ti].classList.add('active');
+  document.getElementById(pid).classList.add('active');
+}
+function pickRole(r){
+  document.getElementById('roleInput').value=r;
+  document.getElementById('roleClient').classList.toggle('active',r==='client');
+  document.getElementById('roleEmployee').classList.toggle('active',r==='employee');
+  document.getElementById('clientFields').classList.toggle('active',r==='client');
+  document.getElementById('employeeFields').classList.toggle('active',r==='employee');
+}
+function showAlert(id,type,msg){const el=document.getElementById(id);el.className='alert '+type;el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',4500);}
+function chkStr(inp,fid,lid){
+  const v=inp.value,f=document.getElementById(fid),l=document.getElementById(lid);
+  let s=0;if(v.length>=8)s++;if(/[A-Z]/.test(v))s++;if(/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
+  const ws=['0%','28%','52%','76%','100%'],cs=['','#f87171','#fb923c','#facc15','#4ade80'],ls=['','Weak','Fair','Good','Strong'];
+  f.style.width=ws[s];f.style.background=cs[s];l.textContent=v.length>0?ls[s]:'';
+}
+function setFileLbl(inp,id){if(inp.files[0])document.getElementById(id).textContent='\u2713 '+inp.files[0].name;}
+function doLogin(e){
+  e.preventDefault();const btn=e.target.querySelector('.btn-main');btn.textContent='Signing in\u2026';btn.disabled=true;
+  setTimeout(()=>{
+    try{const saved=JSON.parse(localStorage.getItem('skillshub_user')||'null'),em=e.target.email.value,pw=e.target.password.value;
+      if(saved&&(saved.c_email||saved.u_email)===em&&(saved.c_password||saved.u_password)===pw){showAlert('loginAlert','ok','\u2713 Welcome back! Redirecting\u2026');setTimeout(()=>window.location.href='index.html',1200);return;}
+    }catch(err){}
+    showAlert('loginAlert','err','\u2717 Invalid email or password. Please try again.');btn.textContent='Sign In \u2192';btn.disabled=false;
+  },800);
+}
+function doSignup(e){
+  e.preventDefault();const btn=e.target.querySelector('.btn-main'),role=document.getElementById('roleInput').value;
+  if(role==='client'){if(!e.target.c_fname?.value||!e.target.c_email?.value||!e.target.c_password?.value){showAlert('signupAlert','err','Please fill in all required fields.');return;}if(e.target.c_password.value.length<8){showAlert('signupAlert','err','Password must be at least 8 characters.');return;}}
+  else{if(!e.target.u_email?.value||!e.target.u_password?.value){showAlert('signupAlert','err','Please fill in email and password.');return;}if(e.target.u_password.value.length<8){showAlert('signupAlert','err','Password must be at least 8 characters.');return;}}
+  btn.textContent='Creating account\u2026';btn.disabled=true;
+  const fd=new FormData(e.target),data={role};fd.forEach((v,k)=>{if(!k.includes('image'))data[k]=v;});
+  setTimeout(()=>{localStorage.setItem('skillshub_user',JSON.stringify(data));showAlert('signupAlert','ok','\u2713 Account created! Signing you in\u2026');setTimeout(()=>window.location.href='index.html',1400);},900);
+}
+function doForgot(e){
+  e.preventDefault();const btn=e.target.querySelector('.btn-main');btn.textContent='Sending\u2026';btn.disabled=true;
+  setTimeout(()=>{showAlert('forgotAlert','ok','\u2713 If that email exists, a reset link has been sent!');btn.textContent='Send Reset Link \u2192';btn.disabled=false;e.target.reset();},1000);
+}
+</script>
+</body>
+</html>
